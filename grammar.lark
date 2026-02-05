@@ -1,0 +1,25 @@
+start: expr ("," expr)*
+
+?expr: sum
+
+?sum: sum "+" term -> add
+    | sum "-" term -> sub
+    | term
+
+?term: term "*" pow -> mul
+    | term "/" pow -> div
+    | pow
+
+?pow: pow "^" unary -> pow
+    | unary
+
+?unary: "-" factor -> usub
+    | factor
+
+?factor: "(" expr ")"
+    | NUMBER
+
+NUMBER: /\d+(\.d+)?/
+
+%import common.WS
+%ignore WS
